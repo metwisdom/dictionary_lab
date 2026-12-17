@@ -60,6 +60,5 @@ def calculate_progress(tasks=None):
     task_list = globals()["tasks"] if tasks is None else tasks
     total_tasks = len(task_list)
     completed_tasks = sum(task["completed"] for task in task_list)
-    progress = completed_tasks / total_tasks * 100 if total_tasks else 0
-    print(f"Progress: {progress:.0f}% ({completed_tasks}/{total_tasks} tasks completed)")
+    progress = completed_tasks / total_tasks * 100 if total_tasks else 0.0
     return progress

@@ -5,7 +5,7 @@ def validate_task_title(title):
     if not isinstance(title, str):
         print("Task title must be text.")
         return False
-    if len(title.strip()) == 0:
+    if len(title) == 0 or len(title.strip()) == 0:
         print("Task title cannot be empty.")
         return False
     return True
@@ -14,7 +14,7 @@ def validate_task_description(description):
     if not isinstance(description, str):
         print("Task description must be text.")
         return False
-    if len(description.strip()) == 0:
+    if len(description) == 0 or len(description.strip()) == 0:
         print("Task description cannot be empty.")
         return False
     return True
@@ -26,8 +26,8 @@ def validate_due_date(due_date):
 
     try:
         parsed_date = datetime.strptime(due_date, "%Y-%m-%d")
-    except ValueError:
-        print("Due date must be a valid date in YYYY-MM-DD format.")
+    except ValueError as error:
+        print(f"Due date must be a valid date in YYYY-MM-DD format: {error}")
         return False
 
     if parsed_date.strftime("%Y-%m-%d") != due_date:
